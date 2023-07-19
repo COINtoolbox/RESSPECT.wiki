@@ -1,0 +1,1 @@
+RESSPECT can be installed and used in conjunction with the DESC tom_desc alert management system (see [here](https://github.com/LSSTDESC/tom_desc)). This wiki serves as an entry point, while this procedure is been evaluated.
