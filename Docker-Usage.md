@@ -18,5 +18,11 @@ That should start the 4 containers involved : tom_desc, its DB, resspect, and it
 Finally, to enter the resspect container, execute `sudo docker exec -it resspect bash` and access the resspectdb by executing `psql -h db -U admin resspectdb` (the DB password is in the docker-compose.yml file.... of course proper security needs to be implemented if all this gain traction)
 
 
-# Examples of usage
+# Usage
 
+From there on, it is a matter of querying the tom_desc DB and updating the resspect DB. With Nicolas we tried such sequence using `\COPY` and temporary save in CSV format, but there is certainly a more straightforward way to do it, for instance with dedicated python code.
+If we agree that this is a framework to evaluate further, then there are some clear steps ahead:
+- define a RESSPECT schema (and try to get it as right as possible from the start on....)
+- transfer whatever flat file datasets are still useful for RESSPECT testing and development to the DB (this step should help get a comprehensive DB schema for step 1)
+- work the API to RESSPECT out, so that it uses the DB rather than the flat files
+- start investigating updating and resspect launching protocol and implementation.
