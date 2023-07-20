@@ -1,1 +1,14 @@
 RESSPECT can be installed and used in conjunction with the DESC tom_desc alert management system (see [here](https://github.com/LSSTDESC/tom_desc)). This wiki serves as an entry point, while this procedure is been evaluated.
+
+# Context
+
+Currently, the alert management system is implemented as a tom_desc server that uses the [tom_toolkit](https://lco.global/tomtoolkit/) Django framework. It is dockerized and connects to a dockerized DB service using postgresql.
+As RESSPECT will eventually have (as far as I can picture it at this stage) a natural need to access the DESC alert management DB together with a practical need to move to its own DB implementation, it seems like a good idea to reproduce the same configuration for RESSPECT and its own DB.
+
+# Current status
+
+The docker install proposed in the `docker` branch of RESSPECT closely follows the tom_desc setup. In order to get both services up and running, just clone both repos and then (assuming you also have docker installed on your system of course): 
+- from the tom_desc root dir, execute `sudo docker-compose up -d`
+- from the RESSPECT root dir, execute `sudo docker-compose up -d`
+
+That should start the 4 containers involved : tom_desc, its DB, resspect, and its DB.
