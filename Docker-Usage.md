@@ -10,11 +10,13 @@ As RESSPECT will eventually have (as far as I can picture it at this stage) a na
 The docker install proposed in the `docker` branch of RESSPECT closely follows the tom_desc setup. In order to get both services up and running, just clone both repos and then (assuming you also have docker installed on your system of course): 
 - from the tom_desc root dir, execute `sudo docker-compose up -d`
 - from the RESSPECT root dir, execute `sudo docker-compose up -d`
-- then to enter the resspect container, execute `sudo docker exec -it resspect bash` and access the resspectdb by executing `psql -h db -U admin resspectdb` (the DB password is in the docker-compose.yml file.... of course proper security needs to be implemented if all this gain traction)
 
 That should start the 4 containers involved : tom_desc, its DB, resspect, and its DB. Some benefits of the current setup:
 - it allows development of resspect from the container, as the git cloned repo is bound as volume to the container (same goes with tom_desc)
 - it allows communication from resspect and tom_desc to both DB; this is crucial for RESSPECT which needs to update its own DB regularly, based on what the DESC alert Management System has saved in its own DB.
+
+Finally, to enter the resspect container, execute `sudo docker exec -it resspect bash` and access the resspectdb by executing `psql -h db -U admin resspectdb` (the DB password is in the docker-compose.yml file.... of course proper security needs to be implemented if all this gain traction)
+
 
 # Examples of usage
 
